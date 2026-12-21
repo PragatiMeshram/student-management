@@ -1,0 +1,309 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+    --brand: #645cff;
+    --brand-dark: #4a42d7;
+    --ink: #182033;
+    --muted: #6c7488;
+    --surface: rgba(255, 255, 255, 0.94);
+    --line: #e8eaf1;
+    --success: #159b72;
+    --danger: #d94b64;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(100, 92, 255, 0.18), transparent 32rem),
+        radial-gradient(circle at 88% 86%, rgba(51, 201, 170, 0.16), transparent 28rem),
+        #f4f6fb;
+}
+
+body > .container {
+    width: min(1180px, calc(100% - 32px));
+    max-width: none;
+    padding: 52px 0 72px;
+}
+
+body > .container > h1 {
+    margin: 0 0 28px;
+    color: var(--ink);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+body > .container > h1::after {
+    display: block;
+    width: 64px;
+    height: 5px;
+    margin: 14px auto 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--brand), #35c9aa);
+    content: "";
+}
+
+#studentForm,
+body > .container > .card {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 18px 55px rgba(42, 49, 80, 0.11);
+    backdrop-filter: blur(14px);
+}
+
+#studentForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 26px;
+    margin: 0 0 30px;
+    padding: 30px;
+}
+
+#studentForm > .form-group {
+    margin: 0;
+}
+
+#studentForm label {
+    display: block;
+    margin-bottom: 8px;
+    color: #404a60;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+#studentForm .form-control {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    background-color: #fbfbfd;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+#studentForm input.form-control {
+    padding: 10px 14px;
+}
+
+#studentForm select.form-control {
+    padding: 10px 38px 10px 14px;
+}
+
+#studentForm .form-control:focus {
+    border-color: var(--brand);
+    outline: 0;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(100, 92, 255, 0.12);
+}
+
+#studentForm .form-control::placeholder {
+    color: #a3aabc;
+}
+
+#studentForm > div.form-control.text-center {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    min-height: 0;
+    margin-top: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+#studentForm .btn {
+    min-width: 142px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+#studentForm .btn-primary {
+    border-color: var(--brand);
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    box-shadow: 0 8px 20px rgba(100, 92, 255, 0.28);
+}
+
+#studentForm .btn-danger {
+    border-color: var(--danger);
+    background: var(--danger);
+    box-shadow: 0 8px 20px rgba(217, 75, 100, 0.24);
+}
+
+#studentForm .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(42, 49, 80, 0.2);
+}
+
+#studentForm .btn:focus-visible {
+    outline: 3px solid rgba(100, 92, 255, 0.25);
+    outline-offset: 3px;
+}
+
+body > .container > .card {
+    overflow: hidden;
+    padding: 0 !important;
+}
+
+body > .container > .card > h3 {
+    margin: 0;
+    padding: 24px 28px 20px;
+    color: var(--ink);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    border-bottom: 1px solid var(--line);
+}
+
+body > .container > .card .table-responsive {
+    padding: 0 22px 24px;
+}
+
+body > .container > .card table.table {
+    margin: 0;
+    color: #566078;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+body > .container > .card table.table thead.table-dark {
+    --bs-table-bg: transparent;
+    --bs-table-color: #fff;
+}
+
+body > .container > .card table.table thead th {
+    padding: 15px 12px;
+    border: 0;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    background: #252d44;
+}
+
+body > .container > .card table.table thead th:first-child {
+    border-radius: 12px 0 0 0;
+}
+
+body > .container > .card table.table thead th:last-child {
+    border-radius: 0 12px 0 0;
+}
+
+body > .container > .card table.table tbody tr {
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+body > .container > .card table.table tbody tr:hover {
+    background: #f7f7ff;
+}
+
+body > .container > .card table.table td {
+    padding: 15px 12px;
+    border-color: var(--line);
+    font-size: 0.88rem;
+}
+
+body > .container > .card table.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body > .container > .card table.table tbody tr:last-child td:first-child {
+    border-radius: 0 0 0 12px;
+}
+
+body > .container > .card table.table tbody tr:last-child td:last-child {
+    border-radius: 0 0 12px 0;
+}
+
+body > .container > .card table.table .btn {
+    min-width: 74px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+body > .container > .card table.table .btn-outline-success {
+    border-color: rgba(21, 155, 114, 0.45);
+    color: var(--success);
+}
+
+body > .container > .card table.table .btn-outline-success:hover {
+    color: #fff;
+    background: var(--success);
+    transform: translateY(-1px);
+}
+
+body > .container > .card table.table .btn-outline-danger {
+    border-color: rgba(217, 75, 100, 0.45);
+    color: var(--danger);
+}
+
+body > .container > .card table.table .btn-outline-danger:hover {
+    color: #fff;
+    background: var(--danger);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+    body > .container {
+        width: min(100% - 24px, 1180px);
+        padding: 34px 0 48px;
+    }
+
+    body > .container > h1 {
+        margin-bottom: 22px;
+        font-size: clamp(1.8rem, 8vw, 2.35rem);
+    }
+
+    #studentForm {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px;
+    }
+
+    #studentForm > div.form-control.text-center {
+        grid-column: auto;
+        flex-direction: column;
+    }
+
+    #studentForm .btn {
+        width: 100%;
+    }
+
+    body > .container > .card .table-responsive {
+        padding: 0 14px 18px;
+    }
+
+    body > .container > .card > h3 {
+        padding: 21px 20px 18px;
+    }
+
+    body > .container > .card table.table {
+        min-width: 940px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
